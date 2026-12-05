@@ -24,7 +24,6 @@ export function SourcePanel() {
         <select value={s.lang} onChange={e => s.edit({ lang: e.target.value as Lang })}>
           <option value="javascript">JavaScript</option>
           <option value="typescript">TypeScript</option>
-          <option value="python">Python</option>
         </select>
       </label>}
       <label>Load Sample
