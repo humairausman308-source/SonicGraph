@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0f1115; color: #f2f4f8; font: 16px/1.5 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #39414f; }
+header span:first-of-type { margin-right: auto; }
+main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 300px; height: calc(100vh - 60px); }
+.panel { overflow: auto; padding: 14px; border-right: 1px solid #39414f; min-width: 0; }
+.large .panel { font-size: 1.2rem; }
+label { display: block; margin-bottom: 10px; }
+select, textarea, input[type=range] { display: block; width: 100%; }
+select, textarea, button { font: inherit; color: inherit; background: #1b1f27; border: 1px solid #596273; border-radius: 4px; padding: 6px 10px; }
+textarea { height: 300px; font-family: ui-monospace, monospace; font-size: .9em; white-space: pre; }
+button { cursor: pointer; } button:disabled { opacity: .6; cursor: default; }
+.primary { background: #1d4ed8; }
+.block { display: block; width: 100%; margin-bottom: 4px; text-align: left; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+:focus-visible { outline: 3px solid #ffd60a; outline-offset: 2px; }
+.error { color: #ff9b9b; }
+.canvas { height: 55vh; overflow: auto; border: 1px solid #39414f; }
+.node { cursor: pointer; } .node rect, .node polygon { fill: #1b1f27; stroke: #8ab4ff; stroke-width: 2; }
+.node.decision polygon, .node.conditional polygon { stroke: #ffb454; }
+.node.loop polygon { stroke: #c59cff; } .node.return rect { stroke: #6ee7a8; }
+.node text, .edge-label { fill: #fff; font-size: 14px; text-anchor: middle; }
+.node.active > rect, .node.active > polygon { stroke: #ffd60a; stroke-width: 5; stroke-dasharray: 10 4; animation: march 1s linear infinite; }
+.still .node.active > * { animation: none; }
+@keyframes march { to { stroke-dashoffset: -14; } }
+@media (prefers-reduced-motion: reduce) { .node.active > * { animation: none !important; } }
+.edge { fill: none; stroke: #9aa4b2; stroke-width: 1.5; } .edge.back { stroke-dasharray: 6 4; }
+.tree { list-style: none; padding: 0; } .tree li { padding-block: 4px; cursor: pointer; }
+.tree li[aria-selected=true] { background: #2b3445; font-weight: 700; }
+dl div { display: flex; gap: 10px; } dt { min-width: 80px; color: #b8c0cc; } dd { margin: 0; overflow-wrap: anywhere; }
+.log { padding-left: 20px; font-size: .85em; }
+dialog { background: #1b1f27; color: inherit; border: 1px solid #8ab4ff; border-radius: 8px; min-width: 300px; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; height: auto; } }
+.wave { animation: wave .5s ease-out forwards; }
+@keyframes wave { to { opacity: 0; transform: translateX(8px); } }
+fieldset { max-width: 420px; }
+.node.ping > rect, .node.ping > polygon { fill: #1d4ed8; stroke: #fff; }
+.edge.hot { stroke: #ffd60a; stroke-width: 4; }
+.node .radar-ring { fill: none; stroke: #ffd60a; stroke-width: 2; animation: radar .9s ease-out infinite; }
+@keyframes radar { from { transform: scale(.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+.still .radar-ring { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .radar-ring { animation: none !important; } }
