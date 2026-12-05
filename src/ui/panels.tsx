@@ -14,7 +14,7 @@ export function SourcePanel() {
   };
   return (
     <section className="panel" aria-label="Source input">
-      <h2><span aria-hidden="true">◉))</span> SonicGraph</h2>
+      <h2>Source <span>INPUT</span></h2>
       <label>Input mode
         <select value={s.mode} onChange={e => s.edit({ mode: e.target.value as 'code'|'mermaid', source: '', project: 'Untitled' })}>
           <option value="code">Source Code</option><option value="mermaid">Mermaid Diagram</option>

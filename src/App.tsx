@@ -26,15 +26,15 @@ export default function App() {
   return (
     <div className={`app ${large ? 'large' : ''} ${motion ? '' : 'still'}`}>
       <header>
-        <strong>◉)) SonicGraph</strong>
+        <strong>SonicGraph</strong>
         <span>{project}</span>
-        <span role="status">Audio: {audio}</span>
-        <button onClick={start} disabled={audio === 'running'}>Enable Audio</button>
-        <button aria-pressed={muted} onClick={() => update({ muted: !muted })}>Mute</button>
+        <span role="status">{audio}</span>
+        <button onClick={start} disabled={audio === 'running'}>{audio === 'running' ? 'Audio enabled' : 'Enable audio'}</button>
+        <button aria-pressed={muted} onClick={() => update({ muted: !muted })}>{muted ? 'Unmute' : 'Mute'}</button>
         {events[0] && events[0].sound !== 'none' &&
           <span key={events[0].seq} className="wave" aria-hidden="true">)))</span>}
         <button onClick={() => settings.current?.showModal()}>Settings</button>
-        <button onClick={() => help.current?.showModal()}>Help</button>
+        <button onClick={() => help.current?.showModal()}>Shortcuts</button>
       </header>
       <main>
         <SourcePanel />
